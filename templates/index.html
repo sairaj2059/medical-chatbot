@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medical Information Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header><span class="label">MEDLINEPLUS ASSISTANT</span><h1>Health information, made clearer.</h1><p>Ask a question and explore answers based on MedlinePlus health topic summaries.</p></header>
+    <section class="card" aria-label="Ask a health question">
+      <form id="question-form">
+        <label for="question">What would you like to know?</label>
+        <textarea id="question" rows="3" placeholder="For example, what are the symptoms of diabetes?" required></textarea>
+        <button id="submit" type="submit">Ask question <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="result" class="result" aria-live="polite" hidden>
+        <h2>Answer</h2><p id="answer"></p>
+        <div id="sources-section" hidden><h3>Retrieved sources</h3><ul id="sources"></ul></div>
+      </div>
+    </section>
+    <p class="note">For general information only. This assistant does not replace professional medical advice.</p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
